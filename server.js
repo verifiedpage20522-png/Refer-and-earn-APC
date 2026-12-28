@@ -9,7 +9,7 @@ const nodemailer = require("nodemailer");
 const crypto = require("crypto");
 const path = require("path");
 
-const app = express();
+const app = express();app.set("trust proxy", 1);
 const db = new Database("apc.sqlite");
 db.pragma("journal_mode = WAL");
 db.exec(`
