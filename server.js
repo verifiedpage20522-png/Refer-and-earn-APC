@@ -86,7 +86,7 @@ app.post("/api/register", async (req,res)=>{
   db.prepare("INSERT INTO verification_tokens(token_hash,user_id,expires) VALUES(?,?,?)").run(sha(raw),uid,Date.now()+86400000);
   if(!mailer) return res.status(503).json({error:"Email verification is not configured yet. The administrator must configure SMTP before registrations can go live."});
   const link=`${process.env.BASE_URL}/verify?token=${raw}`;
-  await mailer.sendMail({from:process.env.SMTP_FROM,to:email,subject:"Verify your APC account",text:`Verify your email to activate your APC account: ${link}\\nThis link expires in 24 hours.`});
+  await mailer.sendMail({from:process.env.SMTP_FROM,to:email,subject:"Verify your APC account",text:`Verify your email to activate your APC account: ${link}\nThis link expires in 24 hours.`});
   res.json({message:"Registration successful. Check your email to verify your account."});
  } catch(e){console.error(e);res.status(500).json({error:"Registration could not be completed."});}
 });
